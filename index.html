@@ -50,5 +50,7 @@ function filtrar(){const t=norm(q.value.trim()),m=t.match(/^(?:n[o.º]?\s*|#)?(\
 cards.forEach(c=>{const ok=(t||!c.dataset.extra)&&(!cat||c.dataset.cat===cat)&&(!t||(m?c.dataset.n===String(+m[1]):t.split(/\s+/).every(w=>c.dataset.busca.includes(w))));c.hidden=!ok;achou+=ok});
 document.querySelectorAll('.bloco').forEach(s=>s.hidden=![...s.querySelectorAll('.card')].some(c=>!c.hidden));nada.hidden=achou>0}
 q.addEventListener('input',filtrar);q.addEventListener('keydown',e=>{if(e.key==='Enter')q.blur()});
+const H='https://abacus.jasoncameron.dev/hit/nec-bio-7f3a/',conta=k=>{try{fetch(H+k,{keepalive:true,mode:'no-cors'})}catch(e){}};
+conta('visitas');cards.forEach(c=>c.addEventListener('click',()=>{conta('cliques');conta('prod-'+c.dataset.n)}));
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{cat=b.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));filtrar()}));
 </script></body></html>
